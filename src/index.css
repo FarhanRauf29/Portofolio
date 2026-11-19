@@ -1,0 +1,429 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #2c67ed;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #050510;
+  color: #e6ecff;
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+  background-image: radial-gradient(
+    ellipse at top,
+    rgba(44, 103, 237, 0.12),
+    transparent 60%
+  );
+  background-attachment: fixed;
+}
+::selection {
+  background: rgba(44, 103, 237, 0.5);
+}
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050510;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c67ed;
+  border-radius: 8px;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  .glass-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-glow;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium transition-all duration-300;
+  }
+  .btn-solid {
+    @apply bg-accent text-white shadow-glow hover:brightness-110 hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply border border-accent/70 text-ink hover:bg-accent/15 hover:shadow-glowsm hover:-translate-y-0.5;
+  }
+  .chip {
+    @apply rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs text-ink;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-ink outline-none transition focus:border-accent focus:shadow-glowsm placeholder:text-mute;
+  }
+  .lanyard-shell {
+    height: 430px;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    perspective: 1000px;
+  }
+  .lanyard-card {
+    position: relative;
+    width: 256px;
+    margin-top: 118px;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 28px 32px rgba(44, 103, 237, 0.24));
+  }
+  .lanyard-strap {
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    bottom: calc(100% - 4px);
+    width: 58px;
+    height: 120px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-bottom: 0;
+    border-radius: 28px 28px 0 0;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12) 0 7px,
+        transparent 7px 14px
+      ),
+      linear-gradient(90deg, #1e4fbb, #3b82f6 48%, #173e99);
+    box-shadow: 0 0 18px rgba(44, 103, 237, 0.25);
+  }
+  .lanyard-strap span {
+    position: absolute;
+    inset: 9px 12px 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .lanyard-lock {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: -76px;
+    width: 24px;
+    height: 24px;
+    transform: translateX(-50%);
+    border: 5px solid #cbd5e1;
+    border-radius: 50%;
+    background: #334155;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  }
+  .lanyard-clip {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: -52px;
+    width: 54px;
+    height: 34px;
+    transform: translateX(-50%);
+    border: 8px solid #94a3b8;
+    border-bottom: 0;
+    border-radius: 12px 12px 4px 4px;
+    background: #1e293b;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+  }
+  .lanyard-paper {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    padding: 12px;
+    border: 1px solid rgba(96, 165, 250, 0.38);
+    border-radius: 24px;
+    background: linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.98),
+      rgba(2, 6, 23, 0.98)
+    );
+    box-shadow:
+      inset 0 0 30px rgba(59, 130, 246, 0.09),
+      0 20px 50px rgba(0, 0, 0, 0.45);
+    transform: rotateY(-3deg);
+    transition: transform 0.35s ease;
+  }
+  .lanyard-card:hover .lanyard-paper {
+    transform: rotateY(4deg) rotateX(-1deg);
+  }
+  .lanyard-meta {
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 4px 10px;
+    color: #60a5fa;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+  }
+  .lanyard-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid rgba(96, 165, 250, 0.48);
+    border-radius: 17px;
+    background: linear-gradient(
+      135deg,
+      rgba(44, 103, 237, 0.3),
+      rgba(88, 28, 135, 0.25)
+    );
+  }
+  .lanyard-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
+    image-rendering: auto;
+    filter: contrast(1.04) saturate(1.04);
+    backface-visibility: hidden;
+  }
+  .lanyard-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: white;
+  }
+  .lanyard-info {
+    padding: 16px 6px 4px;
+    text-align: center;
+  }
+  .lanyard-info p {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+  }
+  .lanyard-info span {
+    display: block;
+    margin-top: 6px;
+    color: #60a5fa;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .certificate-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .certificate-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(44, 103, 237, 0.65);
+    box-shadow: 0 18px 38px rgba(44, 103, 237, 0.18);
+  }
+  .certificate-preview {
+    position: relative;
+    display: flex;
+    height: 180px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background:
+      radial-gradient(
+        circle at 25% 20%,
+        rgba(96, 165, 250, 0.28),
+        transparent 35%
+      ),
+      linear-gradient(
+        135deg,
+        rgba(44, 103, 237, 0.22),
+        rgba(124, 58, 237, 0.14),
+        rgba(5, 5, 16, 0.9)
+      );
+  }
+  .certificate-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.08) 48%,
+      transparent 70%
+    );
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+  }
+  .certificate-card:hover .certificate-preview::after {
+    transform: translateX(100%);
+  }
+  .certificate-year {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    z-index: 2;
+    color: #60a5fa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .certificate-document {
+    position: relative;
+    width: 82%;
+    height: 128px;
+    padding: 24px 12px 10px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: linear-gradient(145deg, #f8fafc, #dbeafe);
+    color: #172033;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+    transform: perspective(600px) rotateX(3deg);
+    transition: transform 0.45s ease;
+  }
+  .certificate-card:hover .certificate-document {
+    transform: perspective(600px) rotateX(0) scale(1.035);
+  }
+  .certificate-brand {
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    color: #64748b;
+    font-size: 6px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+  }
+  .certificate-seal {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    color: #2c67ed;
+    font-size: 24px;
+  }
+  .certificate-document p {
+    margin: 0;
+    color: #334155;
+    font-size: 8px;
+  }
+  .certificate-document h4 {
+    margin: 9px 16px 5px;
+    color: #1e293b;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .certificate-document span {
+    color: #64748b;
+    font-size: 7px;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .project-card {
+    display: block;
+    min-width: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(44, 103, 237, 0.65);
+    box-shadow: 0 18px 38px rgba(44, 103, 237, 0.18);
+  }
+  .project-detail-card,
+  .project-detail-section {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    padding: 20px;
+  }
+  .project-detail-card h4,
+  .project-detail-section h4 {
+    margin: 0 0 12px;
+    color: #60a5fa;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+  }
+  .project-detail-card p,
+  .project-detail-section p {
+    margin: 0;
+    color: #8b98b8;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .project-detail-section ul,
+  .project-detail-section ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .project-detail-section ul li,
+  .project-detail-section ol li {
+    position: relative;
+    margin-top: 10px;
+    color: #dbe6ff;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .project-detail-section ul li {
+    padding-left: 16px;
+  }
+  .project-detail-section ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2c67ed;
+    box-shadow: 0 0 10px rgba(44, 103, 237, 0.8);
+  }
+  .project-detail-section ol li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .project-detail-section ol li span {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(44, 103, 237, 0.5);
+    border-radius: 50%;
+    color: #60a5fa;
+    font-size: 11px;
+  }
+
+  @media (max-width: 640px) {
+    .lanyard-shell {
+      height: 390px;
+      transform: scale(0.92);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .lanyard-card {
+      transform: none !important;
+    }
+  }
+}
