@@ -1,4 +1,3 @@
-// Semua data pribadi ada di sini. Edit file ini saja untuk mengubah isi website.
 export const profile = {
   name: "Farhan Ra'uf Jufadli",
 
@@ -6,13 +5,16 @@ export const profile = {
     "IT Support & Technical Support",
     "Network & Infrastructure Support",
     "Junior Web Developer",
-    "Database & System Support",
   ],
 
   tagline:
-    "Lulusan D4 Teknologi Rekayasa Perangkat Lunak, Politeknik Negeri Padang (IPK 3,53). Berfokus pada IT Support, infrastruktur jaringan, pengembangan aplikasi web, dan manajemen basis data.",
+    "Berfokus pada dukungan infrastruktur IT, konfigurasi jaringan, serta pengembangan aplikasi web yang efisien untuk menunjang operasional perusahaan.",
 
-  bio: "Lulusan Program Studi Teknologi Rekayasa Perangkat Lunak, Jurusan Teknologi Informasi, Politeknik Negeri Padang, dengan IPK 3,53. Memiliki pengalaman dalam pengembangan sistem informasi berbasis web menggunakan Laravel, PHP, dan MySQL, serta menangani troubleshooting perangkat keras, perangkat lunak, dan jaringan komputer. Menguasai pengelolaan basis data, konfigurasi jaringan, serta instalasi perangkat dan komponen IoT. Terbiasa bekerja secara sistematis, cepat beradaptasi dengan teknologi baru, dan siap berkontribusi secara aktif di bidang dukungan teknis, infrastruktur IT, maupun pengembangan perangkat lunak.",
+  bio: `Saya adalah lulusan Sarjana Terapan (D4) Teknologi Rekayasa Perangkat Lunak, Politeknik Negeri Padang (IPK 3,53) dengan kompetensi yang memadukan dukungan teknis infrastruktur IT dan pengembangan sistem informasi berbasis web.
+
+Selama menempuh pendidikan dan pengalaman magang di PT Riau Sakti United Plantations (Sambu Group), saya terlibat langsung dalam membangun sistem informasi rekrutmen karyawan berbasis web menggunakan Laravel, PHP, dan MySQL mulai dari perancangan basis data hingga penerapan fitur pendukung seleksi kandidat. Di samping pengembangan aplikasi, saya juga terbiasa menangani instalasi perangkat keras dan sistem operasi, troubleshooting komputer, konfigurasi jaringan LAN, serta integrasi perangkat CCTV dan Internet of Things (IoT) di lapangan.
+
+Saya terbiasa bekerja secara sistematis, teliti dalam menyusun dokumentasi teknis, dan cepat beradaptasi dengan teknologi baru untuk memberikan solusi yang andal bagi tim maupun pengguna.`,
 
   location: "Padang, Sumatera Barat",
   email: "farhanrauf2019@gmail.com",

@@ -465,7 +465,7 @@ function About() {
           <Photo />
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="leading-relaxed text-mute">{profile.bio}</p>
+          <p className="text-justify leading-relaxed text-mute">{profile.bio}</p>
           <p className="mt-4 flex items-center gap-2 text-sm text-mute">
             <FaMapMarkerAlt className="text-accent" /> {profile.location}
           </p>
