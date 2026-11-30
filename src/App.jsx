@@ -32,6 +32,8 @@ import {
   FaDatabase,
   FaArrowUp,
   FaPalette,
+  FaMoon,
+  FaSun,
 } from "react-icons/fa";
 import {
   SiPhp,
@@ -44,6 +46,7 @@ import {
   SiGooglecolab,
 } from "react-icons/si";
 import Stars from "./Stars.jsx";
+import LanyardCard from "./LanyardCard.jsx";
 import {
   profile,
   interests,
@@ -162,7 +165,7 @@ function Navbar({ active }) {
   return (
     <header className="fixed left-0 right-0 top-6 z-50 flex justify-center px-4">
       <nav
-        className="relative w-full max-w-md rounded-full border border-accent/40 bg-space/60 px-2 py-2 shadow-glow backdrop-blur-xl md:w-auto md:max-w-none"
+        className="site-navbar relative w-full max-w-md rounded-full border border-accent/40 bg-space/60 px-2 py-2 shadow-glow backdrop-blur-xl md:w-auto md:max-w-none"
         aria-label="Navigasi utama"
       >
         <ul className="hidden items-center gap-1 md:flex">
@@ -170,7 +173,7 @@ function Navbar({ active }) {
             <li key={id}>
               <button
                 onClick={() => go(id)}
-                className="relative rounded-full px-5 py-2 text-sm font-medium transition hover:text-white"
+                className="site-nav-link relative rounded-full px-5 py-2 text-sm font-medium transition hover:text-white"
               >
                 {active === id && (
                   <motion.span
@@ -206,7 +209,7 @@ function Navbar({ active }) {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="absolute left-0 right-0 top-full mt-3 rounded-3xl border border-accent/40 bg-space/90 p-3 shadow-glow backdrop-blur-xl md:hidden"
+              className="site-navbar-menu absolute left-0 right-0 top-full mt-3 rounded-3xl border border-accent/40 bg-space/90 p-3 shadow-glow backdrop-blur-xl md:hidden"
             >
               {navItems.map(([id, label]) => (
                 <li key={id}>
@@ -286,7 +289,7 @@ function Hero() {
             hidden: { opacity: 0, y: 30 },
             show: { opacity: 1, y: 0 },
           }}
-          className="whitespace-nowrap bg-gradient-to-r from-white via-blue-200 to-accent bg-clip-text font-heading text-[clamp(1.25rem,4.5vw,7rem)] font-bold leading-tight text-transparent"
+          className="hero-name whitespace-nowrap bg-gradient-to-r from-white via-blue-200 to-accent bg-clip-text font-heading text-[clamp(1.25rem,4.5vw,7rem)] font-bold leading-tight text-transparent"
         >
           {profile.name}
         </motion.h1>
@@ -396,54 +399,7 @@ function CountUp({ to, decimals = 0, suffix = "" }) {
 }
 
 function Photo() {
-  const [ok, setOk] = useState(true);
-  const initials = profile.name
-    .split(" ")
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
-  return (
-    <div className="lanyard-shell mx-auto">
-      <motion.div
-        className="lanyard-card"
-        initial={{ opacity: 0, y: -25, rotate: -4 }}
-        animate={{ opacity: 1, y: [0, 7, 0], rotate: [-3, 2.5, -3] }}
-        transition={{
-          opacity: { duration: 0.6 },
-          y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
-          rotate: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
-        }}
-        whileHover={{ y: -8, rotate: 0, scale: 1.025 }}
-      >
-        <div className="lanyard-strap" aria-hidden="true">
-          <span />
-        </div>
-        <div className="lanyard-clip" aria-hidden="true" />
-        <div className="lanyard-lock" aria-hidden="true" />
-        <div className="lanyard-paper">
-          <div className="lanyard-meta">
-            <span>PORTFOLIO</span>
-            <span>ID · 2026</span>
-          </div>
-          <div className="lanyard-photo">
-            {ok ? (
-              <img
-                src={profile.photo}
-                alt={`Foto profil ${profile.name}`}
-                onError={() => setOk(false)}
-              />
-            ) : (
-              <div className="lanyard-fallback">{initials}</div>
-            )}
-          </div>
-          <div className="lanyard-info">
-            <p>{profile.name}</p>
-            <span>SOFTWARE & IT SUPPORT</span>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
+  return <LanyardCard photo={profile.photo} photoBack="/profile2.jpg" />;
 }
 
 function About() {
@@ -465,7 +421,9 @@ function About() {
           <Photo />
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="text-justify leading-relaxed text-mute">{profile.bio}</p>
+          <p className="text-justify leading-relaxed text-mute">
+            {profile.bio}
+          </p>
           <p className="mt-4 flex items-center gap-2 text-sm text-mute">
             <FaMapMarkerAlt className="text-accent" /> {profile.location}
           </p>
@@ -592,6 +550,7 @@ function About() {
 }
 
 function ProjectModal({ p, onClose }) {
+  const [imageIndex, setImageIndex] = useState(0);
   useEffect(() => {
     const esc = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", esc);
@@ -622,14 +581,9 @@ function ProjectModal({ p, onClose }) {
         >
           <FaTimes />
         </button>
-        {p.image && (
-          <img
-            src={p.image}
-            alt={p.title}
-            className="mb-5 h-56 w-full rounded-2xl object-cover sm:h-72"
-          />
+        {!p.images?.length && !p.image && (
+          <Icon className="mb-4 text-4xl text-accent" />
         )}
-        {!p.image && <Icon className="mb-4 text-4xl text-accent" />}
 
         <p className="text-xs uppercase tracking-[.22em] text-accent">
           {p.category} · {p.period}
@@ -640,6 +594,53 @@ function ProjectModal({ p, onClose }) {
         <p className="mt-2 text-sm text-mute">
           Peran: <span className="text-ink">{p.role}</span>
         </p>
+
+        {p.images?.length > 0 && (
+          <div className="mt-8">
+            <div className="mb-3 flex items-center justify-between">
+              <h4 className="font-heading text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+                Tampilan Sistem
+              </h4>
+              <span className="text-xs text-mute" aria-live="polite">
+                {imageIndex + 1} / {p.images.length}
+              </span>
+            </div>
+            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-slate-950/70 p-2 sm:p-3">
+              <img
+                src={p.images[imageIndex]}
+                alt={`Screenshot ${p.title} ${imageIndex + 1}`}
+                className="h-full w-full rounded-lg object-contain"
+              />
+              {p.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Screenshot sebelumnya"
+                    onClick={() =>
+                      setImageIndex(
+                        (index) =>
+                          (index - 1 + p.images.length) % p.images.length,
+                      )
+                    }
+                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-space/90 text-ink shadow-lg transition hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    <FaChevronDown className="rotate-90" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Screenshot berikutnya"
+                    onClick={() =>
+                      setImageIndex((index) => (index + 1) % p.images.length)
+                    }
+                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-space/90 text-ink shadow-lg transition hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    <FaChevronDown className="-rotate-90" aria-hidden="true" />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           <div className="project-detail-card">
@@ -723,18 +724,20 @@ function Projects() {
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p) => {
           const Icon = projectIcons[p.icon] || FaBriefcase;
+          const projectLink = p.externalUrl || p.githubUrl;
+          const projectLinkLabel = p.externalLabel || "Lihat repositori GitHub";
           return (
-            <button
+            <article
               key={p.title}
-              onClick={() => setSel(p)}
-              className="project-card group overflow-hidden text-left"
+              className="project-card group overflow-hidden"
             >
-              <div className="relative h-52 overflow-hidden bg-slate-900">
+              <div className="relative flex h-52 items-center justify-center overflow-hidden bg-slate-950/70">
                 {p.image ? (
                   <img
                     src={p.image}
                     alt={p.title}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.07]"
+                    loading="lazy"
+                    className="h-full w-full object-contain"
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center bg-gradient-to-br from-accent/25 via-space to-purple-700/20">
@@ -763,14 +766,28 @@ function Projects() {
                     </span>
                   ))}
                 </div>
+                {projectLink && (
+                  <a
+                    href={projectLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+                  >
+                    {projectLinkLabel} <FaExternalLinkAlt size={11} />
+                  </a>
+                )}
                 <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
                   <span className="text-xs text-mute">{p.role}</span>
-                  <span className="flex items-center gap-1 text-sm text-accent">
+                  <button
+                    type="button"
+                    onClick={() => setSel(p)}
+                    className="flex items-center gap-1 text-sm text-accent hover:underline"
+                  >
                     Lihat detail <FaExternalLinkAlt size={10} />
-                  </span>
+                  </button>
                 </div>
               </div>
-            </button>
+            </article>
           );
         })}
       </div>
@@ -783,8 +800,9 @@ function Projects() {
 
 function Certificates() {
   const [selected, setSelected] = useState(null);
-  const getCertificatePreview = (url) => {
+  const getCertificatePreview = (url, previewUrl) => {
     if (!url) return null;
+    if (previewUrl) return previewUrl;
     const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
     if (driveMatch)
       return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
@@ -794,6 +812,9 @@ function Certificates() {
   const sortedCertificates = [...certificates].sort(
     (a, b) => new Date(b.sortDate || b.date) - new Date(a.sortDate || a.date),
   );
+  const selectedPreview = selected
+    ? getCertificatePreview(selected.url, selected.previewUrl)
+    : null;
 
   return (
     <>
@@ -876,10 +897,10 @@ function Certificates() {
 
               <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,.55fr)]">
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
-                  {selected.url ? (
+                  {selectedPreview ? (
                     <iframe
                       title={`Preview ${selected.title}`}
-                      src={getCertificatePreview(selected.url)}
+                      src={selectedPreview}
                       className="h-[46vh] w-full border-0 sm:h-[55vh]"
                     />
                   ) : selected.url ? (
@@ -1218,6 +1239,15 @@ function Contact() {
 function App() {
   const [active, setActive] = useState("home");
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("portfolio-theme") || "dark",
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
   useEffect(() => {
     const t = setTimeout(() => setLoading(false), 900);
     return () => clearTimeout(t);
@@ -1251,13 +1281,25 @@ function App() {
         <Portfolio />
         <Contact />
       </main>
-      <button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-accent/40 bg-space/80 text-accent shadow-glow backdrop-blur-md"
-        aria-label="Kembali ke atas"
-      >
-        <FaArrowUp />
-      </button>
+      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-2">
+        <button
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          className="theme-toggle flex h-11 w-11 items-center justify-center rounded-full border border-accent/40 bg-space/80 text-accent shadow-glow backdrop-blur-md"
+          aria-label={
+            theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+          }
+          title={theme === "dark" ? "Mode terang" : "Mode gelap"}
+        >
+          {theme === "dark" ? <FaSun /> : <FaMoon />}
+        </button>
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/40 bg-space/80 text-accent shadow-glow backdrop-blur-md"
+          aria-label="Kembali ke atas"
+        >
+          <FaArrowUp />
+        </button>
+      </div>
     </>
   );
 }
