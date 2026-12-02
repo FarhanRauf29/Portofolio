@@ -289,7 +289,7 @@ function Hero() {
             hidden: { opacity: 0, y: 30 },
             show: { opacity: 1, y: 0 },
           }}
-          className="hero-name whitespace-nowrap bg-gradient-to-r from-white via-blue-200 to-accent bg-clip-text font-heading text-[clamp(1.25rem,4.5vw,7rem)] font-bold leading-tight text-transparent"
+          className="hero-name break-words bg-gradient-to-r from-white via-blue-200 to-accent bg-clip-text font-heading text-[clamp(1.25rem,4.5vw,7rem)] font-bold leading-tight text-transparent"
         >
           {profile.name}
         </motion.h1>

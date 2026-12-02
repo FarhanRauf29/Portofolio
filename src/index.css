@@ -430,7 +430,7 @@ body {
     font-size: 11px;
   }
   .lanyard-3d-shell {
-    width: 344px;
+    width: min(344px, calc(100vw - 3rem));
     height: 488px;
     max-width: 100%;
     margin-inline: auto;
@@ -445,7 +445,7 @@ body {
 
   @media (max-width: 640px) {
     .lanyard-3d-shell {
-      width: 300px;
+      width: min(344px, calc(100vw - 3rem));
       height: 424px;
     }
   }

@@ -257,7 +257,7 @@ export default function LanyardCard({ photo, photoBack }) {
       aria-label="Kartu identitas 3D interaktif"
     >
       <Canvas
-        camera={{ position: [0, 0, 17.5], fov: 25 }}
+        camera={{ position: [2, 0.8, 17.5], fov: 32 }}
         dpr={[1, 3]}
         gl={{ alpha: true, antialias: true }}
       >
