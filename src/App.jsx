@@ -193,7 +193,7 @@ function Navbar({ active }) {
         </ul>
         <div className="flex items-center justify-between px-4 py-1 md:hidden">
           <span className="font-heading font-semibold text-accent">
-            Farhan.
+            Farhan Ra'uf Jufadli
           </span>
           <button
             onClick={() => setOpen(!open)}
